@@ -12,6 +12,7 @@ export default async function handler(req,res){
         const results = await collection.find({}).toArray();
         res.status(200).json(results)
     }catch(e){
-        console.log('Connection error: on api ', e)
+        console.error('Connection error: on api ', e)
+        res.status(500).json({error:'Failed to fetch testimonials'})
     }
 }
