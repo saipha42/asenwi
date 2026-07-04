@@ -1,4 +1,5 @@
 import React from 'react'
+import {navLinks} from './navLinks'
 
 function MobileNavBar({toggleNavBar}) {
 
@@ -7,24 +8,11 @@ function MobileNavBar({toggleNavBar}) {
         <div className="container">
             <div  className="mobile-nav-menu">
             <ul className="navbar-nav">
-                <li className="nav-item">
-                <a  className="nav-link nav-link-mobile-toggler" aria-current="page" href="#section-home">Home</a>
+                {navLinks.map(({href, label}, index)=>(
+                <li className="nav-item" key={href}>
+                <a className="nav-link nav-link-mobile-toggler" {...(index === 0 ? {'aria-current': 'page'} : {})} href={href}>{label}</a>
                 </li>
-                <li className="nav-item">
-                <a className="nav-link nav-link-mobile-toggler"  href="#section-service">Services</a>
-                </li>
-                <li className="nav-item">
-                <a className="nav-link nav-link-mobile-toggler"  href="#section-testimonial">Testimonials</a>
-                </li>
-                <li className="nav-item">
-                <a className="nav-link nav-link-mobile-toggler" href='#section-faq'>Faq</a>
-                </li>
-                <li className="nav-item">
-                <a className="nav-link nav-link-mobile-toggler"  href="#section-portfolio" >Portfolio</a>
-                </li>
-                <li className="nav-item">
-                <a className="nav-link nav-link-mobile-toggler"  href='#section-contact'>Contact</a>
-                </li>
+                ))}
             </ul>
             </div>
         </div>

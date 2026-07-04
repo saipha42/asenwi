@@ -6,7 +6,7 @@ import Intro from "components/intro";
 import Portfolio from "components/portfolio";
 import Service from "components/service";
 import Testimonial from "components/testimonial";
-import {connectToDb} from 'lib/connectdb'
+import {getTestimonials} from 'lib/testimonials'
 import Head from "next/head";
 export default function Home({testimos}) {
 
@@ -31,13 +31,7 @@ export default function Home({testimos}) {
 
 export async function getStaticProps(){
   try{
-        
-    const {mongoClient} = await connectToDb();
-   
-    const db = mongoClient.db('vercel-integrate');
-    const collection = db.collection('testimonial');
- 
-    const results = await collection.find({}).toArray();
+    const results = await getTestimonials();
     return {
       props:{
         testimos: JSON.stringify(results)

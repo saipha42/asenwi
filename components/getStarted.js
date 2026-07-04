@@ -1,18 +1,16 @@
 import React from 'react'
+import SectionHeading from './sectionHeading'
 
 function GetStarted() {
   return (
     <section className="get-started">
   <div className="container">
-    <div className="row text-center">
-      <h1 className="display-3 fw--bold text-capitalize">
-        Get Started
-      </h1>
-      <div className="headling-line"></div>
-      <p className="lead mt-4">
-        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Libero illum architecto modi.
-      </p>
-    </div>
+    <SectionHeading
+      title="Get Started"
+      titleClassName="display-3 fw--bold text-capitalize"
+      subtitle="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Libero illum architecto modi."
+      subtitleClassName="lead mt-4"
+    />
 
     {/* <!-- Start of Form content --> */}
     <div className="row text-white">

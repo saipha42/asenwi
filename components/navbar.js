@@ -2,6 +2,7 @@ import React,{useEffect} from 'react'
 import Image from 'next/image';
 import logoImg from 'public/images/logo.png';
 import MobileNavBar from './mobileNavbar';
+import {navLinks} from './navLinks';
 
 function Navbar() {
 
@@ -17,28 +18,11 @@ function Navbar() {
             </button>
             <div className="collapse navbar-collapse justify-content-end" id="navbarNav">
                 <ul className="navbar-nav">
-                <li className="nav-item"  >
-                    <a className="nav-link active"
-                    aria-current="page" href="#section-home">Home</a>
+                {navLinks.map(({href, label}, index)=>(
+                <li className="nav-item" key={href}>
+                    <a className={index === 0 ? 'nav-link active' : 'nav-link'} {...(index === 0 ? {'aria-current': 'page'} : {})} href={href}>{label}</a>
                 </li>
-
-                <li className="nav-item" >
-                    <a href="#section-service" className="nav-link" >Services</a>
-                </li>
-
-                <li className="nav-item">
-                    <a className="nav-link" href="#section-testimonial">Testimonials</a>
-                </li>
-
-                <li className="nav-item">
-                    <a className="nav-link " href='#section-faq'>Faq</a>
-                </li>
-                <li className="nav-item">
-                    <a className="nav-link" href="#section-portfolio" >Portfolio</a>
-                </li>
-                <li className="nav-item">
-                    <a className="nav-link " href='#section-contact'>Contact</a>
-                </li>
+                ))}
                 </ul>
                 <button type="button" className="rounded-pill call-btn">+959 696369146
                 <span>

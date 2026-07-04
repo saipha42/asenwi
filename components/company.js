@@ -1,14 +1,12 @@
 import Image from 'next/image'
 import React from 'react'
+import SectionHeading from './sectionHeading'
 
 function Company() {
   return (
     <section className="companies">
   <div className="container">
-    <div className="row text-center">
-      <h4 className="fw-bold lead mb-3">Trusted by campanies like</h4>
-      <div className="headling-line mb-5"></div>
-    </div>
+    <SectionHeading as="h4" title="Trusted by campanies like" titleClassName="fw-bold lead mb-3" lineClassName="headling-line mb-5" />
   </div>
 
   <div className="container">

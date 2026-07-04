@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import React,{useState} from 'react'
+import SectionHeading from './sectionHeading'
 
 function Portfolio() {
     const [projects,setProjects]=useState([1,2,3,4,5,6,7,8,9]);
@@ -9,15 +10,13 @@ function Portfolio() {
   return (
     <section className="portfolio" id='section-portfolio'>
   <div className="container">
-    <div className="row text-center mt-5">
-      <h1 className="display-3 fw-bold text-capitalize">
-        Latest Work
-      </h1>
-      <div className="headling-line"></div>
-      <p className="lead mt-3 pt-1">
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Sint porro temporibus distinctio.
-      </p>
-    </div>
+    <SectionHeading
+      className="row text-center mt-5"
+      title="Latest Work"
+      titleClassName="display-3 fw-bold text-capitalize"
+      subtitle="Lorem ipsum dolor sit amet consectetur adipisicing elit. Sint porro temporibus distinctio."
+      subtitleClassName="lead mt-3 pt-1"
+    />
     {/* <!-- Filter Button --> */}
     <div className="row text-center mt-5 mb-3 g-3">
       <div className="col-md-12 ">
