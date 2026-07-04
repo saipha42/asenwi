@@ -7,6 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
     "compile:sass": "sass --watch scss:styles/css --load-path=node_modules/",
     "purge:css": "purgecss --css styles/css/style.css --content components/*.js --output styles/css/dist --config postcss.config.js"
   },
@@ -26,8 +29,13 @@
     "sharp": "^0.31.0"
   },
   "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^14.3.1",
+    "@testing-library/user-event": "^14.6.1",
     "eslint": "8.23.1",
     "eslint-config-next": "12.3.1",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
     "purgecss": "^5.0.0"
   }
 }
