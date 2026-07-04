@@ -1,5 +1,6 @@
 import React,{useState} from 'react'
 import {Collapse} from './dyanmic-import'
+import SectionHeading from './sectionHeading'
 function Faq() {
     const featuresData=[
         {
@@ -24,11 +25,13 @@ function Faq() {
     <section id="section-faq" className="faq" >
       <Collapse/>
   <div className="container">
-    <div className="text-center">
-      <h1 className="display-3 fw-bold text-uppercase">faq</h1>
-      <div className="heading-line"></div>
-      <p className="lead">frequently asked questions, get knowledge befere hand</p>
-    </div>
+    <SectionHeading
+      className="text-center"
+      title="faq"
+      titleClassName="display-3 fw-bold text-uppercase"
+      lineClassName="heading-line"
+      subtitle="frequently asked questions, get knowledge befere hand"
+    />
 
     {/* <!-- Accordion --> */}
     <div className="row">

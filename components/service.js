@@ -1,14 +1,20 @@
 import React from 'react'
 import Image from 'next/image';
+import SectionHeading from './sectionHeading';
+
+const SERVICE_DESCRIPTION = "Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi, impedit rem, doloremque autem quibusdam blanditiis harum alias hic accusantium maxime atque ratione magni repellat?";
+
+const services = [
+  {icon: 'fas fa-paper-plane', title: 'Marketing', image: '/images/services/service-1.png', alt: 'marketing', reversed: false, picClassName: 'services_pic position-relative'},
+  {icon: 'fas fa-code', title: 'Web Development', image: '/images/services/service-2.png', alt: 'Web Development', reversed: true, picClassName: 'services_pic'},
+  {icon: 'fas fa-cloud-arrow-up', title: 'Cloud Hosting', image: '/images/services/service-3.png', alt: 'Cloud Hosting', reversed: false, picClassName: 'services_pic'},
+];
 
 function Service() {
   return (
     <section className="services" id='section-service'>
   <div className="container">
-    <div className="row text-center">
-      <h1 className="display-3 fw-bold mb-3">Our Services</h1>
-      <div className="headling-line"></div>
-    </div>
+    <SectionHeading title="Our Services" titleClassName="display-3 fw-bold mb-3" />
  
 {/* 
   <!-- Content --> */}
@@ -33,70 +39,29 @@ function Service() {
 
   {/* <!-- Start of services content --> */}
   <div className="container">
-    {/* <!-- Frist --> */}
-    <div className="row">
-      <div className="col-lg-6 col-md-6 col-sm-12 col-xs-12 services mt-4 ">
-        <div className="services_content">
-          <div className="icon fas fa-paper-plane"></div>
-          <h3 className="display-3--title mt-1">Marketing</h3>
-          <p className="lh-lg">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi, impedit rem, doloremque autem quibusdam blanditiis harum alias hic accusantium maxime atque ratione magni repellat?
-          </p>
-          <button className="rounded-pill learn-btn border-primary">
-            Learn more <span><i className="fas fa-arrow-right"></i></span>
-          </button>
-        </div>
-      </div>
-      <div className="col-lg-6 col-md-6 col-sm-12 col-xs-12 services mt-4 text-end services_pic-container">
-        <div className="services_pic position-relative">
-          <Image src='/images/services/service-1.png' alt="marketing" width={500} height={500} className="img-fluid "/>
-        </div>
-      </div>
-    </div>
-    {/* <!-- second --> */}
-    <div className="row">
-
-      <div className="col-lg-6 col-md-6 col-sm-12 col-xs-12 services mt-4 order-md-last">
-        <div className="services_content">
-          <div className="icon fas fa-code"></div>
-          <h3 className="display-3--title mt-1">Web Development</h3>
-          <p className="lh-lg">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi, impedit rem, doloremque autem quibusdam blanditiis harum alias hic accusantium maxime atque ratione magni repellat?
-          </p>
-          <button className="rounded-pill learn-btn border-primary">
-            Learn more <span><i className="fas fa-arrow-right"></i></span>
-          </button>
-        </div>
-      </div>
-
-      <div className="col-lg-6 col-md-6 col-sm-12 col-xs-12 services mt-4 text-start services_pic-container">
-        <div className="services_pic">
-          <Image width={500} height={500} src="/images/services/service-2.png" alt="Web Development" className="img-fluid"/>
-        </div>
-      </div>
-    </div>
-    {/* <!-- Third --> */}
-    <div className="row">
-      <div className="col-lg-6 col-md-6 col-sm-12 col-xs-12 services mt-4">
-        <div className="services_content">
-          <div className="icon fas fa-cloud-arrow-up">
-            
+    {
+      services.map((service)=>(
+        <div className="row" key={service.title}>
+          <div className={`col-lg-6 col-md-6 col-sm-12 col-xs-12 services mt-4${service.reversed ? ' order-md-last' : ''}`}>
+            <div className="services_content">
+              <div className={`icon ${service.icon}`}></div>
+              <h3 className="display-3--title mt-1">{service.title}</h3>
+              <p className="lh-lg">
+                {SERVICE_DESCRIPTION}
+              </p>
+              <button className="rounded-pill learn-btn border-primary">
+                Learn more <span><i className="fas fa-arrow-right"></i></span>
+              </button>
+            </div>
           </div>
-          <h3 className="display-3--title mt-1">Cloud Hosting</h3>
-          <p className="lh-lg">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi, impedit rem, doloremque autem quibusdam blanditiis harum alias hic accusantium maxime atque ratione magni repellat?
-          </p>
-          <button className="rounded-pill learn-btn border-primary">
-            Learn more <span><i className="fas fa-arrow-right"></i></span>
-          </button>
+          <div className={`col-lg-6 col-md-6 col-sm-12 col-xs-12 services mt-4 ${service.reversed ? 'text-start' : 'text-end'} services_pic-container`}>
+            <div className={service.picClassName}>
+              <Image src={service.image} alt={service.alt} width={500} height={500} className="img-fluid"/>
+            </div>
+          </div>
         </div>
-      </div>
-      <div className="col-lg-6 col-md-6 col-sm-12 col-xs-12 services mt-4 text-end services_pic-container">
-        <div className="services_pic">
-          <Image width={500} height={500} src="/images/services/service-3.png" alt="Cloud Hosting" className="img-fluid"/>
-        </div>
-      </div>
-    </div>
+      ))
+    }
   </div>
 </section>
   )

@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import React from 'react'
 import  IntroImage from 'public/images/arts/intro.svg';
+import WaveDivider, {WAVE_INTRO} from './waveDivider';
 
 
 function Intro() {
@@ -31,7 +32,7 @@ function Intro() {
     </div>
   </div>
 
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="white" fillOpacity="1" d="M0,192L48,208C96,224,192,256,288,245.3C384,235,480,181,576,186.7C672,192,768,256,864,261.3C960,267,1056,213,1152,208C1248,203,1344,245,1392,266.7L1440,288L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>
+  <WaveDivider d={WAVE_INTRO} fill="white" />
 </section>
 )
 }
