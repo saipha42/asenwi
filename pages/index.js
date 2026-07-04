@@ -44,10 +44,10 @@ export async function getStaticProps(){
       }
     }
 }catch(e){
-    console.log('Connection error: on api ', e)
+    console.error('Failed to load testimonials in getStaticProps: ', e)
     return {
       props:{
-        testimos: []
+        testimos: JSON.stringify([])
       }
     }
 }
