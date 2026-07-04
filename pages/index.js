@@ -44,10 +44,10 @@ export async function getStaticProps(){
       }
     }
 }catch(e){
-    console.log('Connection error: on api ', e)
+    console.error('Connection error: on api ', e)
     return {
       props:{
-        testimos: []
+        testimos: JSON.stringify([])
       }
     }
 }
